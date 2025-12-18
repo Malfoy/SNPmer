@@ -1,0 +1,25 @@
+[package]
+name = "snpmer"
+version = "0.1.0"
+edition = "2024"
+
+
+[dependencies]
+ahash = "0.8"
+anyhow = "1"
+clap = { version = "4.5", features = ["derive"] }
+flate2 = "1"
+rayon = "1.8"
+zstd = { version = "0.13", features = ["zstdmt"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+incremental = false
+debug = false
+
+[profile.bench]
+inherits = "release"
